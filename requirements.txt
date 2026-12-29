@@ -1,0 +1,11 @@
+torch==2.9.1
+transformers>=4.51
+accelerate
+safetensors
+huggingface_hub
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+matplotlib

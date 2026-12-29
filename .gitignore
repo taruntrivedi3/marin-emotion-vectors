@@ -1,0 +1,7 @@
+data/
+hf/
+models/
+out/
+logs/
+.venv/
+__pycache__/
