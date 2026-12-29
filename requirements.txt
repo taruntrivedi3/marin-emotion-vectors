@@ -9,3 +9,4 @@ pyarrow
 scipy
 scikit-learn
 matplotlib
+umap-learn

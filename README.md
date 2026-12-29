@@ -16,7 +16,9 @@ Code for recreating the first half of Anthropic's [emotion concepts paper](https
 | `scripts/phase12.py` | Builds the emotion vectors, picks the layer, and runs the recognition and geometry tests |
 | `scripts/screen.py` | Looks for neurons that respond to one emotion |
 | `scripts/steer.py` | Steers the model with the vectors and with small sets of neurons |
-| `figures/figures.py` | Draws the figures; numbers are copied from the run's logs, and the vector diagrams are illustrations |
+| `scripts/extras.py` | Scores single tokens and generates the steered text shown in the post; its output is in `results/extras.json` |
+| `figures/token_figure.py`, `figures/umap_figure.py` | Draw the shaded story and the UMAP |
+| `figures/figures.py` | Draws the other figures; numbers are copied from the run's logs, and the vector diagrams are illustrations |
 
 ## Running it
 
@@ -25,9 +27,19 @@ pip install -r requirements.txt
 ./run.sh
 ```
 
-The original run used two 24 GB GPUs, with the layers that didn't fit kept in CPU memory (about 150 GB allowed). Reading the stories took about 40 minutes. Intermediate files are large, so allow a few hundred GB of disk. Set `W` to keep data, models and outputs somewhere other than this folder.
+The original run used two 24 GB GPUs, with the layers that didn't fit kept in CPU memory (about 150 GB allowed). Reading the stories took about 40 minutes. Intermediate files are large, so allow a few hundred GB of disk. `extras.py` was run later, on a CPU, and isn't part of `run.sh`. To run it after the other steps:
 
-Some things aren't included here: the raw outputs, the exploratory web-text script (V6 in `PREREG.md`), and the tests of seven individual neurons, which used the runner in [marin-neuron-hunt](https://github.com/Station-House/marin-neuron-hunt). The scripts are the ones from the run, except that `get_data.py` and `run.sh` were put together afterwards from the commands used, and the default working folder was changed.
+```
+python scripts/extras.py models/marin-32b-bf16 out/vectors.npz out/extract/manifest.parquet results/extras.json
+python figures/token_figure.py results/extras.json
+python figures/umap_figure.py out/vectors.npz
+```
+
+On the 20 stories it scores, every top emotion matched the original GPU run.
+
+Set `W` to keep data, models and outputs somewhere other than this folder.
+
+Some things aren't included here: most raw outputs, the exploratory web-text script (V6 in `PREREG.md`), and the tests of seven individual neurons, which used the runner in [marin-neuron-hunt](https://github.com/Station-House/marin-neuron-hunt). The scripts are the ones from the run, except that `get_data.py` and `run.sh` were put together afterwards from the commands used, and the default working folder was changed.
 
 ## Data
 
